@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details | Ezhilarasu N</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>
+        function handleImageError(image) {
+            console.error('Image failing to load:', image.src);
+
+            // Tier 2 Fallback: Try Pexels matching the title if Unsplash fails
+            if (!image.dataset.retried) {
+                image.dataset.retried = 'true';
+                const alt = image.alt.toLowerCase();
+                let fallbackUrl = 'https://picsum.photos/seed/' + encodeURIComponent(alt) + '/1200/600';
+
+                if (alt.includes('food')) fallbackUrl = 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1200';
+                if (alt.includes('health')) fallbackUrl = 'https://images.pexels.com/photos/4056811/pexels-photo-4056811.jpeg?auto=compress&cs=tinysrgb&w=1200';
+                if (alt.includes('crypto')) fallbackUrl = 'https://images.pexels.com/photos/844124/pexels-photo-844124.jpeg?auto=compress&cs=tinysrgb&w=1200';
+                if (alt.includes('admission')) fallbackUrl = 'https://images.pexels.com/photos/256490/pexels-photo-256490.jpeg?auto=compress&cs=tinysrgb&w=1200';
+                if (alt.includes('export') || alt.includes('ai')) fallbackUrl = 'https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=1200';
+
+                image.src = fallbackUrl;
+                return;
+            }
+
+            // Tier 3 Fallback: Neutral gradient
+            image.style.display = 'none';
+            const parent = image.parentElement;
+            parent.style.background = 'linear-gradient(135deg, #7F9CF5 0%, #C4B5FD 100%)';
+            parent.innerHTML = '<div class="h-100 w-100 d-flex align-items-center justify-content-center text-white"><p class="mb-0 fw-bold">Project Visualization</p></div>';
+            parent.style.height = '400px';
+        }
+    </script>
+    <style>
+        .project-detail-hero {
+            padding: 150px 0 100px;
+            background: rgba(127, 156, 245, 0.05);
+        }
+
+        .case-study-content {
+            padding: 80px 0;
+        }
+
+        .case-study-card {
+            background: var(--card-bg-light);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--glass-border);
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .divider-gradient {
+            height: 2px;
+            background: var(--primary-gradient);
+            width: 100px;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+
+<body class="light-mode">
+    <nav class="navbar navbar-expand-lg fixed-top glass-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="gradient-text">EZHILARASU N</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <button id="theme-toggle" class="btn btn-icon ripple me-3" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="index.html#projects" class="btn btn-outline-custom rounded-pill btn-sm">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Projects
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="project-app">
+        <section class="project-detail-hero">
+            <div class="container text-center">
+                <nav aria-label="breadcrumb" class="mb-4">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li class="breadcrumb-item"><a href="index.html#projects">Projects</a></li>
+                        <li class="breadcrumb-item active" id="breadcrumb-title">Project Name</li>
+                    </ol>
+                </nav>
+                <h1 class="display-3 fw-bold mb-3" id="project-title">Project Title</h1>
+                <div class="d-flex justify-content-center gap-2 mb-4" id="project-tech">
+                    <!-- Tech badges will be injected here -->
+                </div>
+                <div class="project-hero-img-container mx-auto mt-5"
+                    style="max-width: 900px; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lg);">
+                    <img id="project-image" src="" alt="" class="img-fluid w-100 object-fit-cover"
+                        style="height: 400px;">
+                </div>
+            </div>
+        </section>
+
+        <section class="case-study-content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="case-study-card" data-aos="fade-up">
+                            <h2 class="fw-bold h3 mb-4">Problem</h2>
+                            <div class="divider-gradient"></div>
+                            <p class="lead text-secondary" id="project-problem">Detailed description of the problem this
+                                project solves.</p>
+                        </div>
+
+                        <div class="case-study-card" data-aos="fade-up">
+                            <h2 class="fw-bold h3 mb-4">Process</h2>
+                            <div class="divider-gradient"></div>
+                            <p class="lead text-secondary" id="project-process">The development lifecycle and challenges
+                                faced.</p>
+                        </div>
+
+                        <div class="case-study-card" data-aos="fade-up">
+                            <h2 class="fw-bold h3 mb-4">Solution</h2>
+                            <div class="divider-gradient"></div>
+                            <p class="lead text-secondary" id="project-solution">How the technical implementation
+                                addressed the requirements.</p>
+                        </div>
+
+                        <div class="case-study-card" data-aos="fade-up">
+                            <h2 class="fw-bold h3 mb-4">Outcome</h2>
+                            <div class="divider-gradient"></div>
+                            <p class="lead text-secondary" id="project-outcome">The final result and impact of the
+                                project.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-5">
+        <div class="container">
+            <p class="text-muted">&copy; 2024 Ezhilarasu N. Premium Case Study View.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Simulation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simplified Project Data
+            const projects = {
+                'food': {
+                    title: 'Online Food Ordering App',
+                    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1200&h=600&auto=format&fit=crop',
+                    icon: 'fa-utensils',
+                    tech: ['React', 'Node.js', 'MongoDB', 'Redux'],
+                    problem: 'Local restaurants lacked a centralized platform for digital ordering and delivery management, leading to inefficient operations.',
+                    process: 'Conducted user research with restaurant owners, designed wireframes in Figma, and implemented a MERN stack architecture.',
+                    solution: 'Built a responsive web application with real-time order tracking, integrated secure payment gateways, and a dedicated admin dashboard.',
+                    outcome: 'Successfully reduced order processing time by 40% and improved customer satisfaction ratings for partner restaurants.'
+                },
+                'health': {
+                    title: 'Full Stack Health Monitoring',
+                    image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&h=600&auto=format&fit=crop',
+                    icon: 'fa-heartbeat',
+                    tech: ['React', 'Node.js', 'MongoDB', 'Express'],
+                    problem: 'Patients with chronic conditions lacked a simple way to monitor vital signs remotely and share data with doctors in real-time.',
+                    process: 'Integrated wearable sensor data with a MongoDB database and built RESTful APIs using Node.js and Express for real-time data processing.',
+                    solution: 'Developed a MERN stack dashboard that alerts doctors automatically when a patient\'s vitals exceed safety thresholds.',
+                    outcome: 'Provided doctors with earlier intervention markers, potentially saving lives through proactive monitoring.'
+                },
+                'export': {
+                    title: 'AI-Based Export Demand Prediction',
+                    image: 'https://images.unsplash.com/photo-1551288049-bbbda536ad0a?q=80&w=1200&h=600&auto=format&fit=crop',
+                    icon: 'fa-chart-line',
+                    tech: ['Python', 'Flask', 'React', 'Node.js', 'MongoDB', 'HTML', 'CSS'],
+                    problem: 'Export businesses struggled with inventory management due to unpredictable fluctuations in international market demand.',
+                    process: 'Built a full-stack application with React frontend, Node.js API layer, Flask ML service, and MongoDB for data persistence. Trained Random Forest models to identify seasonal patterns.',
+                    solution: 'A complete MERN stack web application with integrated Flask microservice for ML predictions, RESTful APIs, and interactive dashboards that forecast demand with 85% accuracy.',
+                    outcome: 'Minimized inventory waste by 25% and optimized supply chain logistics for faster shipping with real-time analytics.'
+                },
+                'crypto': {
+                    title: 'AI-Based Crypto Trading Platform',
+                    image: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=1200&h=600&auto=format&fit=crop',
+                    icon: 'fa-coins',
+                    tech: ['MongoDB', 'Express', 'React', 'Node.js'],
+                    problem: 'Cryptocurrency markets are highly volatile, making it difficult for casual traders to make informed decisions without constant monitoring.',
+                    process: 'Built a full-stack MERN application with React frontend, Express.js RESTful APIs, Node.js backend, and MongoDB for storing trading data and user portfolios.',
+                    solution: 'Implemented an automated trading advisor with real-time market data integration, portfolio tracking, and buy/sell signal generation using the complete MERN stack.',
+                    outcome: 'Consistently outperformed baseline market trends by 12% in back-testing simulations with seamless user experience.'
+                },
+                'admission': {
+                    title: 'College Admission Portal',
+                    image: 'https://images.unsplash.com/photo-1523050335191-01bbe94833ff?q=80&w=1200&h=600&auto=format&fit=crop',
+                    icon: 'fa-university',
+                    tech: ['MongoDB', 'Express', 'React', 'Node.js'],
+                    problem: 'Manual admission processes were slow, error-prone, and required excessive physical presence from applicants.',
+                    process: 'Analyzed the university\'s admission workflow and built a MERN stack application with React frontend, Express.js APIs, Node.js backend, and MongoDB for document storage.',
+                    solution: 'A robust full-stack MERN application with secure document storage, automated merit list generation, email notifications, and multi-step form validation.',
+                    outcome: 'Handled over 10,000 applications smoothly, reducing administrative workload by 60% compared to previous years.'
+                }
+            };
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const projectId = urlParams.get('id') || 'food';
+            const project = projects[projectId];
+
+            if (project) {
+                document.getElementById('project-title').textContent = project.title;
+                document.getElementById('breadcrumb-title').textContent = project.title;
+                document.getElementById('project-problem').textContent = project.problem;
+                document.getElementById('project-process').textContent = project.process;
+                document.getElementById('project-solution').textContent = project.solution;
+                document.getElementById('project-outcome').textContent = project.outcome;
+
+                const imgElement = document.getElementById('project-image');
+                imgElement.src = project.image;
+                imgElement.alt = project.title;
+                imgElement.setAttribute('onerror', `handleImageError(this)`);
+
+                const techContainer = document.getElementById('project-tech');
+                project.tech.forEach(t => {
+                    const span = document.createElement('span');
+                    span.className = 'badge bg-pastel-blue text-primary px-3 py-2 rounded-pill';
+                    span.textContent = t;
+                    techContainer.appendChild(span);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
